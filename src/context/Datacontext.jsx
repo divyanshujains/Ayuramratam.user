@@ -23,7 +23,7 @@ const Datacontext = ({ children }) => {
       diceCode: "DICE67890",
       rating: 4.5,
       distance: "4.1 km",
-      image: "https://images.pexels.com/photos/6620920/pexels-photo-6620920.jpeg?auto=compress&cs=tinysrgb&w=600",
+      image: "https://images.unsplash.com/photo-1696841212541-449ca29397cc?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
       id: 3,
@@ -33,7 +33,7 @@ const Datacontext = ({ children }) => {
       diceCode: "DICE24680",
       rating: 4.2,
       distance: "5.8 km",
-      image: "https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&cs=tinysrgb&w=600",
+      image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
       id: 4,
@@ -43,7 +43,7 @@ const Datacontext = ({ children }) => {
       diceCode: "DICE13579",
       rating: 4.8,
       distance: "3.5 km",
-      image: "https://images.pexels.com/photos/1051838/pexels-photo-1051838.jpeg?auto=compress&cs=tinysrgb&w=600",
+      image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
       id: 5,
@@ -53,7 +53,7 @@ const Datacontext = ({ children }) => {
       diceCode: "DICE98765",
       rating: 4.6,
       distance: "6.2 km",
-      image: "https://images.pexels.com/photos/6620922/pexels-photo-6620922.jpeg?auto=compress&cs=tinysrgb&w=600",
+      image: "https://plus.unsplash.com/premium_vector-1721306577889-f0590660074c?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
   ])
 

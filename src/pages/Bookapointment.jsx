@@ -1,15 +1,49 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 
+const services = [
+  {
+    category: "Core Panchakarma Treatments",
+    treatments: [
+      { name: "Vamana (Therapeutic Vomiting)" },
+      { name: "Virechana (Purgation)" },
+      { name: "Basti (Medicated Enema)" },
+      { name: "Nasya (Nasal Administration)" },
+      { name: "Raktamokshana (Bloodletting)" }
+    ]
+  },
+  {
+    category: "Massage & Body Therapies",
+    treatments: [
+      { name: "Abhyanga (Full Body Massage)" },
+      { name: "Shirodhara (Oil Pouring)" },
+      { name: "Pizhichil (Oil Bath)" },
+      { name: "Udvartana (Herbal Scrub)" }
+    ]
+  },
+  {
+    category: "Specialized Treatments",
+    treatments: [
+      { name: "Karna Purana (Ear Treatment)" },
+      { name: "Netra Tarpana (Eye Treatment)" },
+      { name: "Akshi Tarpana (Eye Rejuvenation)"}
+    ]
+  }
+];
+
 const Bookapointment = () => {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: "",
     age: "",
     email: "",
     city: "",
     contact: "",
+    doctorPrescribedProblem: "",
     diceCode: "",
     captcha: "",
+    service: "", // ✅ Added service field
   });
 
   const handleChange = (e) => {
@@ -19,12 +53,17 @@ const Bookapointment = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     // Simple captcha check (hardcoded for demo)
-    if (formData.captcha !== "DICE12345") {
+    if (formData.diceCode !== "DICE12345") {
       alert("❌ Invalid Captcha. Please try again.");
       return;
     }
     console.log("Booking Data:", formData);
     alert("✅ Appointment booked successfully!");
+    navigate("/Ai");
+  };
+
+  const gotoai = () => {
+    navigate("/Ai");
   };
 
   return (
@@ -90,39 +129,63 @@ const Bookapointment = () => {
             />
           </div>
 
-          {/* Dice Code */}
+          {/* Doctor Prescribed Problem - Optional */}
+          <div className="flex flex-col gap-1">
+            <textarea
+              name="doctorPrescribedProblem"
+              placeholder="Doctor prescribed problem or symptoms (Optional)"
+              value={formData.doctorPrescribedProblem}
+              onChange={handleChange}
+              rows="3"
+              className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm resize-none"
+            />
+            <input className="border-2 p-2 rounded-md mt-2" type="file" />
+          </div>
+
+          {/* ✅ Service Select */}
+          <select
+            name="service"
+            value={formData.service}
+            onChange={handleChange}
+            required
+            className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
+          >
+            <option value="">-- Select a Service --</option>
+            {services.map((serviceGroup, idx) => (
+              <optgroup key={idx} label={serviceGroup.category}>
+                {serviceGroup.treatments.map((treatment, i) => (
+                  <option key={i} value={treatment.name}>
+                    {treatment.name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+
+          {/* Dice Code Section */}
+          <div className="flex flex-col gap-2">
+            <span className="px-4 py-2 font-bold bg-gray-100 rounded-xl text-center tracking-widest text-lg shadow-inner">
+              DICE12345
+            </span>
+          </div>
+
           <input
             type="text"
             name="diceCode"
-            placeholder="Dice Code ID"
+            placeholder="Enter the above Dice Code ID"
             value={formData.diceCode}
             onChange={handleChange}
             required
             className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
           />
 
-          {/* Captcha */}
-          <div className="flex flex-col gap-2">
-            <span className="px-4 py-2 font-bold bg-gray-100 rounded-xl text-center tracking-widest text-lg shadow-inner">
-              DICE12345
-            </span>
-            <input
-              type="text"
-              name="captcha"
-              placeholder="Enter Captcha"
-              value={formData.captcha}
-              onChange={handleChange}
-              required
-              className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
-            />
-          </div>
-
           {/* Submit Button */}
           <button
+            onClick={gotoai}
             type="submit"
             className="w-full py-3 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-all shadow-md"
           >
-            Confirm Booking
+            Go to Quiz
           </button>
 
           {/* Back to Center */}
@@ -130,7 +193,7 @@ const Bookapointment = () => {
             to={"/centerdetails"}
             className="block w-full text-center py-3 border border-green-600 text-green-600 font-semibold rounded-xl hover:bg-green-50 transition-all shadow-sm"
           >
-            ← Back to Center
+            ← Back to Home
           </Link>
         </form>
       </div>

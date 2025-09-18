@@ -4,6 +4,9 @@ import { Routes } from 'react-router-dom'
 import { Route, Router } from 'react-router-dom'
 import Detailscenter from './pages/Detailscenter'
 import Bookapointment from './pages/Bookapointment'
+import Aiquiz from './pages/Aiquiz'
+import Therapies from './pages/Therapies'
+
 
 const App = () => {
   return (
@@ -12,6 +15,8 @@ const App = () => {
       <Route path='/' element={<Home />} />
       <Route path='/centerdetails' element={<Detailscenter />} />
       <Route path='/bookapointment' element={<Bookapointment />} />
+      <Route path='/Ai' element={<Aiquiz />} />
+      <Route path='/usertherapies' element={<Therapies />} />
      </Routes>
     </div>
   )

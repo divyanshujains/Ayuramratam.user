@@ -19,6 +19,7 @@ import {
  
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Navbar from '../components/Navbar';
 
 const Detailscenter = () => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -141,6 +142,7 @@ const Detailscenter = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50">
+      <Navbar />
       {/* Hero Section */}
       <div className="relative h-96 overflow-hidden">
         {/* Image Carousel */}
