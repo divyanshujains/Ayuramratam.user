@@ -58,14 +58,14 @@ const Bookapointment = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (formData.diceCode !== "DICE12345") {
-      alert("❌ Invalid Captcha. Please try again.");
-      return;
-    }
-    console.log("Booking Data:", formData);
-    alert("✅ Appointment booked successfully!");
-    navigate("/Ai");
+    
   };
+ 
+ 
+  const gotoquiz = ()=>{
+    navigate('/Ai')
+
+  }
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 p-6">
@@ -83,7 +83,7 @@ const Bookapointment = () => {
               placeholder="Full Name"
               value={formData.name}
               onChange={handleChange}
-              required
+              
               className="flex-1 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
             />
             <input
@@ -92,7 +92,7 @@ const Bookapointment = () => {
               placeholder="Age"
               value={formData.age}
               onChange={handleChange}
-              required
+              
               className="w-28 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
             />
           </div>
@@ -104,7 +104,7 @@ const Bookapointment = () => {
             placeholder="Email Address"
             value={formData.email}
             onChange={handleChange}
-            required
+            
             className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
           />
 
@@ -116,7 +116,7 @@ const Bookapointment = () => {
               placeholder="City"
               value={formData.city}
               onChange={handleChange}
-              required
+              
               className="flex-1 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
             />
             <input
@@ -125,7 +125,7 @@ const Bookapointment = () => {
               placeholder="Contact Number"
               value={formData.contact}
               onChange={handleChange}
-              required
+              
               className="w-40 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
             />
           </div>
@@ -163,7 +163,7 @@ const Bookapointment = () => {
             name="service"
             value={formData.service}
             onChange={handleChange}
-            required
+            
             className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
           >
             <option value="">-- Select a Service --</option>
@@ -188,8 +188,9 @@ const Bookapointment = () => {
 
           {/* Submit Button */}
           <button
+           onClick={()=>{gotoquiz()}}
             type="submit"
-            className="w-full py-3 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-all shadow-md"
+            className="w-full   py-3 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-all shadow-md"
           >
             Go to Quiz
           </button>

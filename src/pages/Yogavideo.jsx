@@ -3,6 +3,7 @@ import { Play, Clock, User, Heart, Star } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { Link } from 'react-router-dom';
 
+
 const Yogavideo = () => {
   const [selectedVideo, setSelectedVideo] = useState(null);
 
@@ -14,7 +15,7 @@ const Yogavideo = () => {
       difficulty: "Beginner",
       description: "Complete 12-step sequence to energize your body and mind",
       doctorNote: "Recommended for morning routine and overall flexibility",
-      thumbnail: "",
+      thumbnail: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1220&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       benefits: ["Improves flexibility", "Boosts energy", "Reduces stress"]
     },
  
@@ -52,13 +53,17 @@ const Yogavideo = () => {
             {recommendedVideos.map((video) => (
               <Link
                 key={video.id} 
-                className={`bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${
+                className={`bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transition-all hover:shadow-lg ${
                   selectedVideo?.id === video.id ? 'ring-2 ring-blue-500' : ''
                 }`}
                 onClick={() => playVideo(video)}
               >
                 <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center relative">
-                  <div className="text-3xl sm:text-4xl">{video.thumbnail}</div>
+                     <img
+  src={video.thumbnail}
+  alt={video.title}
+  className="w-48 h-32 rounded-lg"
+/>
                   <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
                     <button className="bg-white bg-opacity-90 p-2 sm:p-3 rounded-full">
                       <Play className="w-5 h-5 sm:w-6 sm:h-6 text-gray-800" />

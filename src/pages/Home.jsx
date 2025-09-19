@@ -4,7 +4,7 @@ import Allcenter from './Allcenter'
 
 const Home = () => {
   return (
-    <div>
+    <div className=' bg-gradient-to-br from-green-50 to-emerald-100'>
       <Navbar   />
       <Allcenter />
     </div>

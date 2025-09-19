@@ -1,4 +1,8 @@
 import React, { useState } from 'react';
+import welness4 from '../assets/welness4.jpg'
+import welness2 from '../assets/welenss2.jpg'
+import welness1 from '../assets/welness1.jpg'
+import welness5 from '../assets/welness5.jpg'
 import { 
   MapPin, 
   Mail, 
@@ -45,10 +49,10 @@ const Detailscenter = () => {
       closed: "Sundays"
     },
     images: [
-      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop"
+      welness4,
+      welness5,
+      welness1,
+      welness2
     ],
     videos: [
       {
@@ -56,7 +60,7 @@ const Detailscenter = () => {
         title: "Virtual Tour of Our Center"
       },
       {
-        thumbnail: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+        thumbnail: welness4,
         title: "Panchakarma Treatment Process"
       }
     ],
@@ -141,7 +145,7 @@ const Detailscenter = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50">
+    <div className="min-h-screen ">
       <Navbar />
       {/* Hero Section */}
       <div className="relative h-96 overflow-hidden">
@@ -150,7 +154,7 @@ const Detailscenter = () => {
           <img
             src={centerData.images[activeImageIndex]}
             alt={centerData.name}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
           
           {/* Gradient Overlay */}
@@ -434,7 +438,7 @@ const Detailscenter = () => {
               <img
                 src={centerData.images[activeImageIndex]}
                 alt={`Center view ${activeImageIndex + 1}`}
-                className="w-full h-96 lg:h-[500px] object-cover"
+                className="w-full h-96 lg:h-[500px] object-contain"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
               
