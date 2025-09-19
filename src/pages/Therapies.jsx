@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar, Clock, Leaf, Star, Play, Heart, MessageCircle } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import { Link } from 'react-router-dom';
 
 const Therapies = () => {
   const [feedbackModal, setFeedbackModal] = useState(null);
@@ -251,7 +252,7 @@ const Therapies = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-amber-50 ">
         <Navbar />  
-      <div className="max-w-6xl mx-auto mt-4">
+      <div className="max-w-6xl mx-auto mt-4b 6+">
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-800 mb-4">
@@ -390,6 +391,7 @@ const Therapies = () => {
                           <div className="flex-1">
                             <div className="flex items-center justify-between mb-1">
                               <span className="text-gray-700 text-sm font-medium">{plan.activity}</span>
+                              <Link to={'/yogavideos'} className='bg-green-500 text-white px-4  py-1  rounded-md'>videos</Link>
                             </div>
                             <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
                               🕐 {plan.time}
@@ -426,41 +428,6 @@ const Therapies = () => {
         })}
         </div>
 
-
-
-        {/* Yoga Videos Section */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 border border-green-100">
-          <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-            <div className="w-3 h-8 bg-gradient-to-b from-purple-500 to-pink-500 rounded-full mr-3"></div>
-            Recommended Yoga Videos
-          </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {yogaVideos.map((video) => (
-              <div key={video.id} className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 group">
-                <div className="text-center mb-4">
-                  <div className="text-6xl mb-3">{video.thumbnail}</div>
-                  <h4 className="text-lg font-bold text-gray-800 mb-2">{video.title}</h4>
-                  <p className="text-gray-600 text-sm mb-3">{video.description}</p>
-                </div>
-
-                <div className="flex justify-between items-center mb-4">
-                  <span className="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-medium">
-                    {video.duration}
-                  </span>
-                  <span className="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-medium">
-                    {video.difficulty}
-                  </span>
-                </div>
-
-                <button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-medium py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center">
-                  <Play size={18} className="mr-2" />
-                  Watch Video
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* Progress Report Modal */}
         {progressModal && (

@@ -6,6 +6,7 @@ import Detailscenter from './pages/Detailscenter'
 import Bookapointment from './pages/Bookapointment'
 import Aiquiz from './pages/Aiquiz'
 import Therapies from './pages/Therapies'
+import Yogavideo from './pages/Yogavideo'
 
 
 const App = () => {
@@ -17,6 +18,7 @@ const App = () => {
       <Route path='/bookapointment' element={<Bookapointment />} />
       <Route path='/Ai' element={<Aiquiz />} />
       <Route path='/usertherapies' element={<Therapies />} />
+          <Route path='/yogavideos' element={<Yogavideo />} />
      </Routes>
     </div>
   )
