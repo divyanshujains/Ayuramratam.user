@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
+import { Upload } from "lucide-react";
 
 const services = [
   {
@@ -9,8 +10,8 @@ const services = [
       { name: "Virechana (Purgation)" },
       { name: "Basti (Medicated Enema)" },
       { name: "Nasya (Nasal Administration)" },
-      { name: "Raktamokshana (Bloodletting)" }
-    ]
+      { name: "Raktamokshana (Bloodletting)" },
+    ],
   },
   {
     category: "Massage & Body Therapies",
@@ -18,17 +19,17 @@ const services = [
       { name: "Abhyanga (Full Body Massage)" },
       { name: "Shirodhara (Oil Pouring)" },
       { name: "Pizhichil (Oil Bath)" },
-      { name: "Udvartana (Herbal Scrub)" }
-    ]
+      { name: "Udvartana (Herbal Scrub)" },
+    ],
   },
   {
     category: "Specialized Treatments",
     treatments: [
       { name: "Karna Purana (Ear Treatment)" },
       { name: "Netra Tarpana (Eye Treatment)" },
-      { name: "Akshi Tarpana (Eye Rejuvenation)"}
-    ]
-  }
+      { name: "Akshi Tarpana (Eye Rejuvenation)" },
+    ],
+  },
 ];
 
 const Bookapointment = () => {
@@ -42,17 +43,21 @@ const Bookapointment = () => {
     contact: "",
     doctorPrescribedProblem: "",
     diceCode: "",
-    captcha: "",
-    service: "", // ✅ Added service field
+    service: "",
+    conditionPhoto: null,
   });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    setFormData({ ...formData, conditionPhoto: file });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simple captcha check (hardcoded for demo)
     if (formData.diceCode !== "DICE12345") {
       alert("❌ Invalid Captcha. Please try again.");
       return;
@@ -62,18 +67,14 @@ const Bookapointment = () => {
     navigate("/Ai");
   };
 
-  const gotoai = () => {
-    navigate("/Ai");
-  };
-
   return (
-    <div className="flex justify-center items-center min-h-screen bg-green-50 p-4">
-      <div className="bg-white p-8 rounded-3xl shadow-xl w-full max-w-md">
-        <h2 className="text-3xl font-extrabold mb-6 text-center text-green-700">
-          Book Appointment
+    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 p-6">
+      <div className="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-lg">
+        <h2 className="text-3xl font-extrabold mb-8 text-center text-green-700">
+          🌿 Book Your Appointment
         </h2>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {/* Name & Age */}
           <div className="flex gap-4">
             <input
@@ -83,7 +84,7 @@ const Bookapointment = () => {
               value={formData.name}
               onChange={handleChange}
               required
-              className="flex-1 p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
+              className="flex-1 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
             />
             <input
               type="number"
@@ -92,7 +93,7 @@ const Bookapointment = () => {
               value={formData.age}
               onChange={handleChange}
               required
-              className="w-24 p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
+              className="w-28 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
             />
           </div>
 
@@ -104,7 +105,7 @@ const Bookapointment = () => {
             value={formData.email}
             onChange={handleChange}
             required
-            className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
+            className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
           />
 
           {/* City & Contact */}
@@ -116,7 +117,7 @@ const Bookapointment = () => {
               value={formData.city}
               onChange={handleChange}
               required
-              className="flex-1 p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
+              className="flex-1 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
             />
             <input
               type="tel"
@@ -125,30 +126,45 @@ const Bookapointment = () => {
               value={formData.contact}
               onChange={handleChange}
               required
-              className="w-36 p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
+              className="w-40 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
             />
           </div>
 
-          {/* Doctor Prescribed Problem - Optional */}
-          <div className="flex flex-col gap-1">
-            <textarea
-              name="doctorPrescribedProblem"
-              placeholder="Doctor prescribed problem or symptoms (Optional)"
-              value={formData.doctorPrescribedProblem}
-              onChange={handleChange}
-              rows="3"
-              className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm resize-none"
-            />
-            <input className="border-2 p-2 rounded-md mt-2" type="file" />
+          {/* Doctor Prescribed Problem */}
+          <textarea
+            name="doctorPrescribedProblem"
+            placeholder="Doctor prescribed problem or symptoms (Optional)"
+            value={formData.doctorPrescribedProblem}
+            onChange={handleChange}
+            rows="3"
+            className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm resize-none"
+          />
+
+          {/* Condition Photo Upload */}
+          <div className="border-2 border-dashed border-green-400 rounded-xl p-6 text-center hover:bg-green-50 transition cursor-pointer">
+            <label className="flex flex-col items-center justify-center gap-3 cursor-pointer">
+              <Upload className="w-8 h-8 text-green-600" />
+              <span className="text-sm text-gray-600">
+                {formData.conditionPhoto
+                  ? formData.conditionPhoto.name
+                  : "Upload Current Condition Photo"}
+              </span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+            </label>
           </div>
 
-          {/* ✅ Service Select */}
+          {/* Service Select */}
           <select
             name="service"
             value={formData.service}
             onChange={handleChange}
             required
-            className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
+            className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
           >
             <option value="">-- Select a Service --</option>
             {services.map((serviceGroup, idx) => (
@@ -169,19 +185,9 @@ const Bookapointment = () => {
             </span>
           </div>
 
-          <input
-            type="text"
-            name="diceCode"
-            placeholder="Enter the above Dice Code ID"
-            value={formData.diceCode}
-            onChange={handleChange}
-            required
-            className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-400 outline-none shadow-sm"
-          />
 
           {/* Submit Button */}
           <button
-            onClick={gotoai}
             type="submit"
             className="w-full py-3 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-all shadow-md"
           >
