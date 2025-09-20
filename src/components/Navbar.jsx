@@ -11,7 +11,7 @@ const Navbar = ({ onFilterChange }) => {
       {/* Logo Section */}
       <div className="flex items-center gap-2">
         <Leaf className="w-8 h-8 text-green-600" />
-        <span className="font-bold text-xl text-gray-800">Ayuramratm</span>
+        <span className="font-bold text-xl text-gray-800">Ayuramritam</span>
       </div>
 
       {/* Search Bar */}

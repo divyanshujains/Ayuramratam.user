@@ -147,7 +147,7 @@ const Bookapointment = () => {
               <span className="text-sm text-gray-600">
                 {formData.conditionPhoto
                   ? formData.conditionPhoto.name
-                  : "Upload Current Condition Photo"}
+                  : "Upload Current Condition Photo (optional)"}
               </span>
               <input
                 type="file"
@@ -166,7 +166,7 @@ const Bookapointment = () => {
             
             className="w-full p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none shadow-sm"
           >
-            <option value="">-- Select a Service --</option>
+            <option value="">-- Select a Service (optional) --</option>
             {services.map((serviceGroup, idx) => (
               <optgroup key={idx} label={serviceGroup.category}>
                 {serviceGroup.treatments.map((treatment, i) => (

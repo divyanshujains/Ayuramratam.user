@@ -23,8 +23,8 @@ const AllCenters = () => {
           <p className="text-sm text-gray-600">{center.address}</p>
           <p className="text-sm">⭐ {center.rating} | 📍 {center.distance}</p>
              <p className="text-sm text-gray-600 mt-2 font-semibold">{center.diceCode}</p>
-          <div className="w-full h-10 flex items-center justify-center rounded-md bg-green-500 font-semibold mt-4 ">
-            <Link className="w-full text-center " to={'/centerdetails'}  >view details and book</Link>
+          <div className="w-full h-10 flex items-center justify-center rounded-md bg-green-600 font-semibold mt-4 ">
+            <Link className="w-full text-center text-white   " to={'/centerdetails'}  >View details and book</Link>
           </div>
         
         </div>
